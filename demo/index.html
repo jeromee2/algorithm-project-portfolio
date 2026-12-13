@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Picking Lab | 창고 경로 비교</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark">↗</span><span>PICKING <b>LAB</b></span><span class="brand-line"></span><span class="brand-sub">WAREHOUSE ROUTING STUDY</span></div><span class="top-tag"><i></i> LOCAL DEMO</span></header>
+<main>
+  <section class="hero"><div><p class="eyebrow">ALGORITHM EXPLORER <span> / </span> ROLE B</p><h1>같은 주문, <em>다른 경로.</em></h1><p class="intro">작업 조건을 바꿔가며 알고리즘의 선택과 이동 경로를 비교해 보세요.</p></div><div class="hero-meta"><span>EXPERIMENT</span><strong>01 — 09</strong><small>9개의 시나리오 · 12개의 알고리즘</small></div></section>
+  <section class="panel filters"><div class="section-head"><div><p class="kicker">01 / SET THE SCENE</p><h2>어떤 상황을 살펴볼까요?</h2></div><span class="hint">시나리오를 선택하면 추천 조건이 적용됩니다</span></div>
+    <div class="scenario-grid" id="scenarios" aria-label="시나리오 선택"></div><p id="scenario-description" class="scenario-note"></p>
+    <div class="filter-grid">
+      <label>데이터 구분<select id="split" aria-describedby="split-help"><option value="eval">평가 데이터</option><option value="dev">개발 데이터</option></select><span id="split-help" class="filter-help">개발: 알고리즘 선택 규칙을 만드는 데 사용<br>평가: 규칙을 만들 때 쓰지 않은 배치에서 성능 확인</span></label>
+      <label>위치 수<select id="n"></select></label>
+      <label>물건 배치<select id="pattern"></select></label>
+      <label>출발점<select id="start"></select></label>
+      <label>시드 (물품 배치 번호)<select id="seed" aria-describedby="seed-note"></select><span id="seed-note" class="filter-help"></span><span class="filter-help">같은 시드와 위치 수·배치 조건에서는 같은 물건 위치를 사용합니다.</span></label>
+    </div><div class="selection-foot"><span id="task-count" aria-live="polite">데이터를 불러오는 중</span><span id="split-note"></span></div>
+  </section>
+  <section id="algorithm-explanation" class="panel filters" aria-labelledby="algorithm-explanation-title" hidden>
+    <h2 id="algorithm-explanation-title">선택한 알고리즘 설명</h2>
+    <div id="algorithm-explanation-content"></div>
+    <details class="algorithm-guide"><summary>모든 알고리즘 설명 보기</summary><p class="hint">알고리즘 이름을 누르면 설명을 볼 수 있습니다.</p><div id="all-algorithm-explanations"></div></details>
+  </section>
+  <section class="section-head compare-heading"><div><p class="kicker">02 / ROUTE COMPARISON</p><h2>두 경로를 비교해 보세요</h2><p class="hint">번호는 계획된 방문 순서이며 먼저 지나칠 수도 있습니다. S: 출발점 · C: 도착점(컨베이어)</p></div><div class="mode-control"><label for="mode">측정 기준</label><select id="mode"><option value="request">전체 요청 시간</option><option value="candidate">후보 탐색 시간</option></select></div></section>
+  <p class="hint">전체 요청 시간: 입력 확인부터 거리 준비, 경로 계산 및 검증까지 걸린 시간입니다. 후보 탐색 시간: 미리 준비한 거리 정보를 이용해 알고리즘을 실행한 시간입니다.</p>
+  <div id="error" class="notice error" role="alert" hidden></div><div id="comparison-note" class="notice" hidden></div>
+  <section class="route-grid" aria-label="두 알고리즘 경로 비교">
+    <article class="panel route-card"><div class="route-top"><div><span class="route-label blue">ROUTE A</span><label class="sr-only" for="algorithm-a">첫 번째 알고리즘</label><select id="algorithm-a" class="algorithm"></select></div><div id="badge-a" class="status"></div></div><p class="algorithm-name" id="algorithm-name-a"></p><div id="map-a" class="map" role="img" aria-label="첫 번째 창고 경로"></div><div id="route-info-a" class="route-info"></div></article>
+    <article class="panel route-card"><div class="route-top"><div><span class="route-label orange">ROUTE B</span><label class="sr-only" for="algorithm-b">두 번째 알고리즘</label><select id="algorithm-b" class="algorithm"></select></div><div id="badge-b" class="status"></div></div><p class="algorithm-name" id="algorithm-name-b"></p><div id="map-b" class="map" role="img" aria-label="두 번째 창고 경로"></div><div id="route-info-b" class="route-info"></div></article>
+  </section>
+  <div class="playbar panel"><div class="player"><label class="overlay-control"><input type="checkbox" id="overlay"> 두 경로 겹쳐 보기</label><button id="play" class="play-button" aria-label="경로 재생">▶</button><button id="reset" class="icon-button">처음으로</button><label for="progress">이동 경로</label><input id="progress" type="range" min="0" max="1000" value="1000" aria-label="경로 진행률"><output id="progress-label">100%</output><label for="speed">속도</label><select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div><p>점의 이동은 경로 설명용 애니메이션이며 실제 작업 시간은 아닙니다.</p></div>
+  <section class="panel live" id="live-section"><div><p class="kicker">TRY IT YOURSELF</p><h2>지금 다시 계산하기</h2><p class="hint">현재 조건에 맞는 전체 시드와 모든 알고리즘을 순서대로 다시 계산합니다. F·H 비교의 반대편 작업도 모든 시드에 대해 계산합니다.</p></div><div class="live-controls"><label>제한 시간 (초)<input type="number" id="budget" aria-describedby="budget-help" min="0.01" max="2" step="0.01" value="0.2"></label><label>CA 계수<input type="number" id="coefficient" min="0" max="2" step="0.05" value="0.5"></label><button id="run" class="primary">전체 재계산 ↗</button><button id="cancel-recalc" class="text-button" hidden>재계산 취소</button><button id="restore" class="text-button" hidden>저장 결과로 돌아가기</button></div><p id="budget-help" class="hint">제한 시간은 한 작업에서 알고리즘 하나를 실행할 때 허용하는 시간입니다. 시간 안에 완료하지 못하면 시간 초과로 표시하고, 확보한 경로가 있으면 그 경로를 반환합니다. 시간은 계산 중간에 확인하므로 실제 실행 시간이 조금 넘을 수 있습니다.</p><p class="hint">CA 계수는 CA 계열 알고리즘이 다음 위치를 고를 때 도착점까지의 거리를 얼마나 반영할지 정합니다. plus는 더하고 minus는 뺍니다. 계수 0은 도착점 거리를 반영하지 않습니다.</p><progress id="recalc-progress" max="1" value="0" aria-label="재계산 진행률" hidden></progress><p id="live-note" class="hint" aria-live="polite"></p></section>
+  <section id="static-notice" class="panel live" hidden><div><h2>직접 재계산하려면</h2><p class="hint">이 웹페이지는 미리 계산한 실험 결과를 보여줍니다. 직접 재계산하려면 GitHub에서 프로젝트를 내려받아 컴퓨터에서 실행하세요. 저장소의 최신 코드와 데이터가 포함되어 있는지 확인해 주세요.</p><a href="https://github.com/jeromee2/algorithm-project-portfolio#interactive-local-demonstration" target="_blank" rel="noopener noreferrer">GitHub 저장소와 실행 안내 ↗</a></div></section>
+  <section class="panel table-panel"><div class="section-head"><div><p class="kicker">03 / SINGLE TASK</p><h2>현재 표시된 시드의 작업 결과</h2><p class="hint">경로 A에 표시된 작업을 모든 알고리즘으로 비교합니다. F·H에서는 B의 작업도 아래에 표시합니다. 시드가 전체이면 조건에 맞는 첫 번째 작업을 표시합니다. 재계산하면 이번 측정 결과를 보여줍니다.</p><p id="task-info" class="hint"></p></div><span class="source-tag" id="source-tag">저장된 실험 기록</span></div><div class="table-wrap"><table><thead><tr><th>알고리즘</th><th>상태 / 종료 사유</th><th>실제로 사용된 알고리즘</th><th>거리</th><th id="time-heading">전체 요청 시간</th><th>NN과 거리 차이</th><th>최적 경로와 거리 차이</th><th>최적성</th></tr></thead><tbody id="results"></tbody></table></div><div id="detail-pair" hidden><h3>경로 B 작업의 결과</h3><p id="task-info-b" class="hint"></p><div class="table-wrap"><table><thead><tr><th>알고리즘</th><th>상태 / 종료 사유</th><th>실제로 사용된 알고리즘</th><th>거리</th><th id="time-heading-b">전체 요청 시간</th><th>NN과 거리 차이</th><th>최적 경로와 거리 차이</th><th>최적성</th></tr></thead><tbody id="results-b"></tbody></table></div><div id="rule-b" class="rule"></div></div><p class="hint">NN은 매번 가장 가까운 물건을 고르는 간단한 방법으로, 다른 알고리즘의 경로가 기본 방법보다 얼마나 짧거나 긴지 비교하는 기준입니다. NN이 항상 최적 경로인 것은 아닙니다. 거리 차이는 해당 알고리즘의 거리에서 비교 기준의 거리를 뺀 값입니다. 음수는 더 짧은 경로를 뜻합니다. NN이 시간 초과했더라도 검증된 NN 경로가 있으면 거리 차이를 참고값으로 표시합니다. 경로가 없거나 검증에 실패하면 —로 표시합니다. 최적 경로가 확인되지 않은 경우에도 —로 표시합니다.</p><div id="rule" class="rule"></div></section>
+  <section class="panel table-panel"><div class="section-head"><div><p class="kicker">04 / OVERVIEW</p><h2>전체 시드의 결과</h2><p class="hint">위에서 선택한 시드와 관계없이 데이터 구분·위치 수·물건 배치·출발점에 맞는 모든 시드를 집계합니다. 거리와 시간은 제한 시간 안에 완료된 결과의 중앙값입니다. 재계산하면 이번 측정 결과를 보여줍니다.</p></div><span class="source-tag" id="aggregate-source">저장된 실험 기록</span></div><h3>경로 A 조건</h3><div class="table-wrap"><table><thead><tr><th>알고리즘</th><th>시도</th><th>완료</th><th>실패 상태별 건수</th><th>거리 중앙값</th><th>시간 중앙값</th></tr></thead><tbody id="aggregate"></tbody></table></div><div id="aggregate-pair" hidden><h3>경로 B 조건</h3><div class="table-wrap"><table><thead><tr><th>알고리즘</th><th>시도</th><th>완료</th><th>실패 상태별 건수</th><th>거리 중앙값</th><th>시간 중앙값</th></tr></thead><tbody id="aggregate-b"></tbody></table></div></div></section>
+  <footer><span>PICKING LAB / 실험 데이터 시각화</span><span>합성 창고 · 실제 작업자 속도 및 운영 기록이 아닙니다</span></footer>
+</main>
+</body>
+</html>
